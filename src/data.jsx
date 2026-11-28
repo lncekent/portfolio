@@ -102,7 +102,7 @@ export const achievementsData = [
     image:
       "https://res.cloudinary.com/dxatb3m2q/image/upload/q_auto,f_auto/v1781695356/ai-fundamentals_jhyntd.png",
     date: "June 07, 2026",
-    verifyLink: "https://www.datacamp.com/skill-verification/DL0037352559648",
+    verifyLink: "https://www.datacamp.com/skill-verification/AIF0024160899081",
     linkText: "Verify Credentials",
     description:
       "Learned the basics of different AI forms and significance.Adopted the fundamentals and door to begin my AI journey.",
