@@ -29,7 +29,7 @@ function ContactMe({ wrapperClass = "", animKey = "contact-m" }) {
             </li>
             <li className="w-[clamp(2.25rem,2.5vw,8rem)]">
               <a
-                href="https://www.facebook.com/lance.kent.geoffrey/"
+                href="https://www.facebook.com/lncekent/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -81,7 +81,7 @@ function ContactMe({ wrapperClass = "", animKey = "contact-m" }) {
             </li>
             <li className="w-[clamp(2.25rem,2.5vw,8rem)]">
               <a
-                href="https://www.linkedin.com/in/lancemagollado/"
+                href="https://www.linkedin.com/in/lncekent/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
