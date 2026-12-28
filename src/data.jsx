@@ -1445,9 +1445,9 @@ export const skillsData = [
   },
   {
     id: "item-3",
-    title: "AI & API Integration",
+    title: "AI & Automations",
     description:
-      "Skilled in enhancing web applications by seamlessly integrating artificial intelligence APIs and third-party services to optimize functionality and elevate the overall user experience.",
+      "Skilled in enhancing web applications by seamlessly integrating artificial intelligence APIs and implementing automations workflow for efficient time management.",
     icon: (
       <svg
         width="40"
