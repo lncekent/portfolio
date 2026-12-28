@@ -101,7 +101,10 @@ function AboutSubContent() {
           <div className="flex flex-col justify-between gap-[clamp(1.5rem,2vw,5rem)] h-full">
             <ul className="flex gap-[clamp(0.75rem,0.9vw,2.5rem)] w-full flex-wrap">
               {[1, 2, 3, 4, 5, 6, 7].map((i) => (
-                <li key={i} className="w-[clamp(2.25rem,2.6vw,8rem)] h-[clamp(2.25rem,2.6vw,8rem)]">
+                <li
+                  key={i}
+                  className="w-[clamp(2.25rem,2.6vw,8rem)] h-[clamp(2.25rem,2.6vw,8rem)]"
+                >
                   <Skeleton className="w-full h-full rounded-full" />
                 </li>
               ))}
@@ -221,10 +224,10 @@ function AboutSubContent() {
           className="animate-in fade-in duration-700 delay-400 fill-mode-both transform-gpu will-change-transform flex flex-col gap-[clamp(1.25rem,1.3vw,4rem)]"
         >
           {orgcomData.map((job) => (
-            <div className="flex w-full gap-[clamp(0.75rem,1.1vw,3rem)]">
+            <div className="flex w-full gap-[clamp(0.75rem,1.1vw,3rem)] ">
               <img
                 src={job.logo}
-                className="w-[clamp(2.75rem,3.2vw,10rem)] h-[clamp(2.75rem,3.2vw,10rem)]"
+                className="w-[clamp(2.75rem,3.2vw,10rem)] h-[clamp(2.75rem,3.2vw,10rem)] rounded-full"
                 alt={job.title + "'s Logo"}
               ></img>
               <div className="flex flex-col gap-[clamp(0.25rem,0.35vw,1.5rem)]">
