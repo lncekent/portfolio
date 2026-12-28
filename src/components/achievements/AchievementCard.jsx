@@ -1,4 +1,9 @@
-import { Dialog, DialogContent, DialogTrigger, DialogClose } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogTrigger,
+  DialogClose,
+} from "@/components/ui/dialog";
 import { useState, useEffect } from "react";
 import {
   ExternalLink,
@@ -63,7 +68,10 @@ function AchievementCard({ data, list, variant = "card" }) {
               />
               <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-in-out pointer-events-none"></div>
               <div className="absolute bottom-[clamp(0.75rem,0.85vw,3rem)] left-[clamp(1rem,1.1vw,3rem)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-in-out flex items-center gap-[clamp(0.375rem,0.45vw,1.5rem)] text-white z-10">
-                <ExternalLink strokeWidth={2} className="w-[clamp(0.9375rem,1.1vw,3rem)] h-[clamp(0.9375rem,1.1vw,3rem)]" />
+                <ExternalLink
+                  strokeWidth={2}
+                  className="w-[clamp(0.9375rem,1.1vw,3rem)] h-[clamp(0.9375rem,1.1vw,3rem)]"
+                />
                 <span className="text-[clamp(13px,0.95vw,3rem)] font-medium tracking-wide">
                   View Certificate
                 </span>
@@ -139,7 +147,11 @@ function AchievementCard({ data, list, variant = "card" }) {
         className={
           "w-full lg:max-w-5xl max-h-[85vh] select-none border-none bg-card p-8 shadow-2xl rounded-3xl grid lg:grid-cols-[2fr_1fr] overflow-hidden overflow-y-auto no-scrollbar"
         }
-        style={uiScale > 1 ? { transform: `scale(${uiScale})`, transformOrigin: "center" } : undefined}
+        style={
+          uiScale > 1
+            ? { transform: `scale(${uiScale})`, transformOrigin: "center" }
+            : undefined
+        }
       >
         <DialogClose className="absolute top-4 right-4 z-20 rounded-xs opacity-70 hover:opacity-100 transition-opacity cursor-pointer">
           <X className="w-5 h-5" />
