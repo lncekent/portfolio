@@ -305,19 +305,39 @@ export const achievementsData = [
     id: 18,
     category: "education",
     title: "Top 30 Finalists EGOVPH Hackathon 2026",
-    issuer: "Hytec Power, Inc.",
+    issuer: "Department of Information Technology",
     issuerLogo:
-      "https://res.cloudinary.com/dxatb3m2q/image/upload/v1794321251/hytec_gfuifp.webp",
+      "https://res.cloudinary.com/dxatb3m2q/image/upload/q_auto,f_auto/v1787747570/dict-logo_bn3lev.png",
     image:
-      "https://res.cloudinary.com/dxatb3m2q/image/upload/v1794321470/Enhanced_Frontend_Cert_i00ped.jpg",
-    date: "October 30, 2026",
+      "https://res.cloudinary.com/dxatb3m2q/image/upload/v1794367396/TEAM_GOFORGOLD_ujvwna.png",
+    date: "September 21, 2026",
     verifyLink: null,
     linkText: "Verify Credentials",
     description: (
       <p>
-        Adopted Conventional Codebase of Angular 19 Version. Experience in
-        Angular Development and completed a CRUD and contribute companies
-        codebase with feature and refactoring.
+        Recognized as one of the 106 participant team to become one of the Top
+        30 finalists in EGOVPH Hackathon 2026 by DICT.
+      </p>
+    ),
+  },
+  {
+    id: 19,
+    category: "certification",
+    title: "N8N101 - Essentials",
+    issuer: "n8n Academy",
+    issuerLogo:
+      "https://res.cloudinary.com/dxatb3m2q/image/upload/v1798465249/n8n_squnpr.png",
+    image:
+      "https://res.cloudinary.com/dxatb3m2q/image/upload/v1798259309/n8n101-Foundation_wzlf4j.jpg",
+    date: "December 25, 2026",
+    verifyLink:
+      "https://learn.n8n.io/certificates/9cfe0f314ca044c1bdfb44d0aac11bfd",
+    linkText: "Verify Credentials",
+    description: (
+      <p>
+        Adopted n8n Automation Workflow foundation. From blank canvas, to
+        developing automated repetitive task using API integrations, data
+        transformations and third party applications.
       </p>
     ),
   },
@@ -1564,7 +1584,7 @@ export const educationData = [
     gwaText: "In Progress",
     gwaValue: " / 1.0",
     gwaIsProgress: true,
-    date: "August 2023 - Present",
+    date: "Aug 2023 - Present",
     description:
       "Pursuing a degree with a specialized focus on modern web technologies and full-stack development. Dedicated to architecting innovative, scalable, and sustainable digital solutions that drive meaningful impact for both academic institutions and local communities.",
   },
@@ -1576,7 +1596,7 @@ export const educationData = [
     gwaText: "96",
     gwaValue: " / 100",
     gwaIsProgress: false,
-    date: "June 2019 - May 2021",
+    date: "Jun 2019 - May 2021",
     description:
       "Graduated with High Honors. Built a robust technical foundation by mastering Object-Oriented Programming (Java) and Relational Database Management (SQL). Cultivated a highly disciplined mindset and strong work ethic that solidified my career trajectory in software engineering.",
   },
@@ -1589,30 +1609,60 @@ export const experienceData = [
     role: "Frontend Developer",
     company: "DEVCON Manila",
     type: "Remote",
-    date: "July 2026 - Present",
+    date: "Jul 2026 - Present",
     description:
       "Started to become a Frontend Developer for DEVCON Manila - Technology Office. Assigned to develop and improve friendly UI Experience and helping engineering AI-ready tech ecosystem and building open-souce solutions for a non-profit tech organization.",
   },
   {
     id: 2,
+    logo: "https://res.cloudinary.com/dxatb3m2q/image/upload/v1794321251/hytec_gfuifp.webp",
+    role: "Frontend Developer Intern",
+    company: "Hytec Power, Inc.",
+    type: "Quezon City, Philippines",
+    date: "Sep 2026 - Oct 2026",
+    description:
+      "Contributed to the development and maintenance of the Optimized Work Plan (OWP) system using Angular 19, TypeScript, and REST APIs. Also modernized legacy Angular implementations and standardized existing codebase patterns and administrative dashboard components.",
+  },
+  {
+    id: 3,
     logo: "https://res.cloudinary.com/dxatb3m2q/image/upload/q_auto,f_auto/v1783663739/humain_ffnaqi.png",
     role: "AI Engineer Intern",
-    company: "HumAIn HumanLed AIPowered",
+    company: "HumAIn",
     type: "Remote",
-    date: "May 2026 - Present",
+    date: "May 2026 - Jul 2026",
     description:
       "Assigned to work in AI Voice Chatbots using Gemini Live API. Configures AI Voice Agents that can effectively respond to users for voice calls and text based on the AI's character. Also assigned to improve the codebase, and add features to already existing AI Voice Agents.",
   },
 ];
 
 export const orgcomData = [
+  // {
+  //   id: 1,
+  //   logo: "https://res.cloudinary.com/dxatb3m2q/image/upload/v1798463708/msc_rnfzqo.jpg",
+  //   role: "AI & Innovation",
+  //   company: "Microsoft Student Community QCU",
+  //   type: "Academic Organization",
+  //   date: "Aug 2026 - Present",
+  //   description:
+  //     "Provide insights and developing power for interactive catbot",
+  // },
   {
     id: 1,
+    logo: "https://res.cloudinary.com/dxatb3m2q/image/upload/q_auto,f_auto/v1783650335/aws-logo_w97xmb.png",
+    role: "Relations and Communications",
+    company: "AWS - Student Builder Group QCU",
+    type: "Academic Organization",
+    date: "Jul 2026 - Present",
+    description:
+      "Contributing in invitations, building partnerships, sponsorships to other organizations either inside and outside of university by sending official emails based on an event.",
+  },
+  {
+    id: 2,
     logo: "https://res.cloudinary.com/dxatb3m2q/image/upload/q_auto,f_auto/v1775358149/lesit-logo_rcpxg0.png",
     role: "Board of Governors",
     company: "League of Excellent Students in IT (LESIT)",
     type: "Academic Organization",
-    date: "September 2025 - Present",
+    date: "Sep 2025 - Present",
     description:
       "Spearheaded the planning and execution of IT-centric activities and managed internal affairs. Served as a primary liaison officer to facilitate communication, resolve conflicts, and drive student engagement.",
   },
