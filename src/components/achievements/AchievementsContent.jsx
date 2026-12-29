@@ -6,11 +6,15 @@ import { useState, useEffect } from "react";
 import { Skeleton } from "../ui/skeleton";
 import { Award, BookOpenText, Phone } from "lucide-react";
 
-const certifications = achievementsData.filter(
-  (item) => item.category === "certification",
+const newestFirst = (items) =>
+  [...items].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+
+const certifications = newestFirst(
+  achievementsData.filter((item) => item.category === "certification"),
 );
-const education = achievementsData.filter(
-  (item) => item.category === "education",
+
+const education = newestFirst(
+  achievementsData.filter((item) => item.category === "education"),
 );
 
 let isLoaded = false;
@@ -26,7 +30,7 @@ function AchievementsContent() {
       }, 1000);
       return () => clearTimeout(timer);
     }
-  }, []);   
+  }, []);
 
   if (isLoading) {
     return (
@@ -37,7 +41,10 @@ function AchievementsContent() {
         >
           <div className="grid lg:grid-cols-4 grid-cols-1 gap-[clamp(1rem,1.5vw,4rem)]">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="flex flex-col gap-[clamp(0.75rem,0.9vw,2.5rem)] py-[clamp(0.25rem,0.3vw,1.5rem)]">
+              <div
+                key={i}
+                className="flex flex-col gap-[clamp(0.75rem,0.9vw,2.5rem)] py-[clamp(0.25rem,0.3vw,1.5rem)]"
+              >
                 <Skeleton className="w-full h-[clamp(10rem,14vw,40rem)] rounded-[10px]" />
                 <div className="flex flex-col gap-[clamp(0.375rem,0.45vw,1.5rem)] w-full">
                   <Skeleton className="h-[clamp(1.25rem,1.4vw,4rem)] w-3/4" />
@@ -54,7 +61,10 @@ function AchievementsContent() {
         >
           <div className="grid lg:grid-cols-4 grid-cols-1 gap-[clamp(1rem,1.5vw,4rem)]">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="flex flex-col gap-[clamp(0.75rem,0.9vw,2.5rem)] py-[clamp(0.25rem,0.3vw,1.5rem)]">
+              <div
+                key={i}
+                className="flex flex-col gap-[clamp(0.75rem,0.9vw,2.5rem)] py-[clamp(0.25rem,0.3vw,1.5rem)]"
+              >
                 <Skeleton className="w-full h-[clamp(10rem,14vw,40rem)] rounded-[10px]" />
                 <div className="flex flex-col gap-[clamp(0.375rem,0.45vw,1.5rem)] w-full">
                   <Skeleton className="h-[clamp(1.25rem,1.4vw,4rem)] w-3/4" />
@@ -65,14 +75,14 @@ function AchievementsContent() {
           </div>
         </BentoCard>
 
-        <BentoCard
-          title="Contact Me"
-          icon={<Phone className="stroke-black" />}
-        >
+        <BentoCard title="Contact Me" icon={<Phone className="stroke-black" />}>
           <div className="flex flex-col justify-between gap-[clamp(1.5rem,2vw,5rem)]">
             <ul className="flex gap-[clamp(0.75rem,0.9vw,2.5rem)] w-full flex-wrap">
               {[1, 2, 3, 4, 5, 6, 7].map((i) => (
-                <li key={i} className="w-[clamp(2.25rem,2.6vw,8rem)] h-[clamp(2.25rem,2.6vw,8rem)]">
+                <li
+                  key={i}
+                  className="w-[clamp(2.25rem,2.6vw,8rem)] h-[clamp(2.25rem,2.6vw,8rem)]"
+                >
                   <Skeleton className="w-full h-full rounded-full" />
                 </li>
               ))}
