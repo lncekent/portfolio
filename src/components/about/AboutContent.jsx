@@ -40,6 +40,14 @@ function AboutContent() {
     }
   };
 
+  const highlightedBlogs = [...blogsData]
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+    .slice(0, 5);
+
+  const latestAchievements = [...achievementsData]
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+    .slice(0, 5);
+
   const [isLoading, setIsLoading] = useState(!isLoaded);
 
   useEffect(() => {
@@ -97,7 +105,10 @@ function AboutContent() {
         >
           <div className="flex gap-[clamp(0.5rem,0.7vw,3rem)] overflow-x-hidden w-full">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="flex flex-col flex-1 min-w-[clamp(220px,16vw,800px)] shrink-0 gap-[clamp(0.5rem,0.7vw,3rem)]">
+              <div
+                key={i}
+                className="flex flex-col flex-1 min-w-[clamp(220px,16vw,800px)] shrink-0 gap-[clamp(0.5rem,0.7vw,3rem)]"
+              >
                 <Skeleton className="w-full aspect-14/10 rounded-[clamp(0.75rem,1vw,3rem)]" />
                 <div className="flex flex-col gap-[clamp(0.375rem,0.45vw,1.5rem)] p-[clamp(0.75rem,1.2vw,5rem)]">
                   <Skeleton className="h-[clamp(1rem,1.1vw,5rem)] w-3/4" />
@@ -258,7 +269,7 @@ function AboutContent() {
             )
           }
         >
-          {blogsData.slice(0, 5).map((post) => (
+          {highlightedBlogs.map((post) => (
             <Link
               key={post.id}
               to={`/blog-selected/${post.slug}`}
@@ -294,14 +305,14 @@ function AboutContent() {
       >
         <div className="animate-in fade-in duration-700 delay-300 fill-mode-both transform-gpu will-change-transform flex flex-col gap-[clamp(1rem,1.5vw,4rem)]">
           <div className="flex flex-col w-full gap-[clamp(1rem,1.1vw,3rem)] lg:pr-[clamp(0.5rem,0.6vw,2rem)]">
-            {achievementsData.slice(0, 5).map((cert, index) => (
+            {latestAchievements.slice(0, 5).map((cert, index) => (
               <div
                 key={cert.id}
-                className={`flex flex-col w-full ${index !== achievementsData.slice(0, 5).length - 1 ? "border-b border-zinc-100 dark:border-zinc-800/80 pb-[clamp(1rem,1.1vw,3rem)]" : ""}`}
+                className={`flex flex-col w-full ${index !== latestAchievements.slice(0, 5).length - 1 ? "border-b border-zinc-100 dark:border-zinc-800/80 pb-[clamp(1rem,1.1vw,3rem)]" : ""}`}
               >
                 <AchievementCard
                   data={cert}
-                  list={achievementsData.slice(0, 5)}
+                  list={latestAchievements.slice(0, 5)}
                   variant="list"
                 />
               </div>
