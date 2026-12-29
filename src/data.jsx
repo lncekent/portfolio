@@ -503,6 +503,7 @@ export const blogsData = [
     slug: "fcc-responsive-certificate",
     title: "Building the Foundation: Earning My First Web Certificate",
     date: "November 24, 2024",
+
     thumbnail:
       "https://res.cloudinary.com/dxatb3m2q/image/upload/q_auto,f_auto,w_1290/v1775298373/fcc-thumbnail_q9yo5m.png",
     contentImages: [
@@ -960,11 +961,94 @@ export const blogsData = [
       },
     ],
   },
+  {
+    id: 9,
+    slug: "ehakbang-egovph-hackathon-top-30",
+    title: "eHakbang: Our Journey to the Top 30 of eGovPH Hackathon 2026",
+    date: "July 21, 2026",
+    thumbnail:
+      "https://res.cloudinary.com/dxatb3m2q/image/upload/v1798528991/EGOVPH-THUMBNAIL_yzodsf.png",
+    contentImages: [
+      "https://res.cloudinary.com/dxatb3m2q/image/upload/v1798529296/Awarding-EGOVPH_peeuye.jpg",
+      "https://res.cloudinary.com/dxatb3m2q/image/upload/v1798530059/second-image_nt380m.jpg",
+    ],
+    content: [
+      {
+        type: "paragraph",
+        text: "We still can't believe we actually pulled this off! On August 10, 2026, at exactly 3:51 PM, our team received an email from the eGovPH Hackathon organizers informing us that we had been selected as one of the Top 30 finalist teams out of 106 submitted entries in the eGovPH Hackathon 2026. The two-day event was held on July 21 – 22, 2026, at SMX Convention Center Aura in Taguig City. It was one of those moments when we had to read the email more than once just to let everything sink in.",
+      },
+
+      {
+        type: "subtitle",
+        text: "Introducing eHakbang",
+      },
+
+      {
+        type: "paragraph",
+        text: "Our team, GoForGold, developed eHakbang, a web-based, AI-powered government journey planner and automation assistant designed to help Filipino citizens navigate government processes after significant life events. Whether it's getting married, having a baby, losing a job, retiring, becoming a senior citizen or a person with a disability, starting a business, or dealing with a death in the family, eHakbang aims to guide citizens through the necessary government requirements, documents, and next steps.",
+      },
+
+      {
+        type: "paragraph",
+        text: "The idea came from a problem our team agreed many Filipinos encounter. Whenever we experience a major life event, we often turn to friends, relatives, or other people who have already gone through the same situation to ask what needs to be done. But what happens when there's no one around who has experienced it? Where do you start? What documents do you need? Which government offices should you visit? That's the problem we wanted eHakbang to address: making these processes easier to understand and navigate, especially for people who don't know where to begin.",
+      },
+
+      {
+        type: "paragraph",
+        text: "To make our solution more practical and feasible, we also integrated APIs provided by eGovPH. This allowed us to build beyond just an idea and work with actual government service integrations, bringing us one step closer to a solution that could genuinely help Filipino citizens.",
+      },
+
+      {
+        type: "paragraph",
+        text: "You can check out our project here: https://ehakbang.vercel.app/",
+      },
+
+      {
+        type: "subtitle",
+        text: "The People Behind the Achievement",
+      },
+
+      {
+        type: "paragraph",
+        text: "Behind this achievement were sleepless nights, countless discussions, last-minute adjustments, and more coffee than we could probably count. There were challenges along the way, but seeing everything come together and eventually receiving this recognition made all those efforts worthwhile.",
+      },
+
+      {
+        type: "paragraph",
+        text: "We would like to extend our sincere gratitude to Sir David Almirol Jr. and Sir Henry Aguda for the opportunity to participate in this hackathon and for recognizing our team's work. We would also like to thank Sir Bryl Lim and Boss Rod for sharing their insights, feedback, and perspectives that helped us gain a better understanding of our idea and its potential.",
+      },
+
+      {
+        type: "paragraph",
+        text: "Honestly, we didn't expect to make it this far. We met so many talented developers, innovators, and teams throughout the competition. Being surrounded by people with different experiences, skills, and perspectives was both humbling and inspiring. But this experience reminded us that we don't have to be the most experienced or knowledgeable people in the room to contribute something meaningful. We just need to be willing to learn, build, and give our ideas a chance.",
+      },
+      {
+        type: "paragraph",
+        text: "A special thank you to JV Bialen, Karl Mangapot, Jayson Dela Cruz, and Julius Silvano for sharing your knowledge, skills, and efforts throughout this journey. Every member brought something valuable to the table, and each contribution played an important part in making this achievement possible. Congratulations to all of us, Team GoForGold! We did it!",
+      },
+
+      {
+        type: "paragraph",
+        text: "Looking back, this experience was more than just a competition or a recognition. It was an opportunity to learn from people, challenge ourselves, and realize that even as students, we can build solutions that have the potential to make a difference. Here's to more ideas, more experiences, and more things to build!",
+      },
+
+      // THE MIC DROP QUOTE:
+      {
+        type: "quote",
+        text: "Don't be intimidated by the smartest people in the room. Remember, you are also in that room.",
+      },
+    ],
+  },
 ];
+
+export const blogsByDate = [...blogsData].sort(
+  (a, b) => Date.parse(b.date) - Date.parse(a.date),
+);
 
 export const projectsData = [
   {
     id: 1,
+    featured: true,
     slug: "plantcam",
     title: "PlantCam",
     date: "May 11, 2026",
@@ -976,9 +1060,12 @@ export const projectsData = [
     role: "Full-Stack Developer",
     type: "Academic Project",
     duration: "14 Days",
+
     githubLink: "https://github.com/lncekent/plantcam-promotional",
-    liveLink:
+    demoLiveLink:
       "https://res.cloudinary.com/dxatb3m2q/video/upload/q_auto:best,vc_auto,f_auto/v1779065318/plantcam-demo_rxyhfc.mp4",
+    liveLink: "https://plantcam-promotional.vercel.app",
+
     techStack: [
       "MIT APP INVENTOR",
       "CSS",
@@ -1026,6 +1113,7 @@ export const projectsData = [
   },
   {
     id: 2,
+    featured: false,
     slug: "birims",
     title: "BIRIMS",
     date: "December 17, 2025",
@@ -1086,6 +1174,7 @@ export const projectsData = [
   },
   {
     id: 3,
+    featured: true,
     slug: "my-portfolio",
     title: "Lance Kent",
     date: "April 5, 2026",
@@ -1095,11 +1184,11 @@ export const projectsData = [
       "https://res.cloudinary.com/dxatb3m2q/image/upload/q_auto,f_auto,w_1290/v1779609604/Portfolio_Thumbnail_pw6k76.png",
     status: "Public",
 
-    role: "Front-End Developer & UI/UX Designer",
+    role: "Full-Stack Developer",
     type: "Personal Project",
     duration: "30 Days",
     githubLink: "https://github.com/lncekent/Portfolio",
-    liveLink: "",
+    liveLink: "https://lancekent.dev",
 
     techStack: [
       "REACT JS",
@@ -1145,6 +1234,7 @@ export const projectsData = [
   },
   {
     id: 4,
+    featured: false,
     slug: "bakehub",
     title: "Bakehub",
     date: "December 13, 2025",
@@ -1200,6 +1290,7 @@ export const projectsData = [
   },
   {
     id: 5,
+    featured: false,
     slug: "belveth",
     title: "Belveth Boutique",
     date: "December 15, 2023",
@@ -1247,6 +1338,7 @@ export const projectsData = [
   },
   {
     id: 6,
+    featured: false,
     slug: "book-buddy",
     title: "Book Buddy",
     date: "December 31, 2024",
@@ -1293,6 +1385,7 @@ export const projectsData = [
   },
   {
     id: 7,
+    featured: false,
     slug: "arduino-integrated-system",
     title: "5-in-1 Smart Arduino System",
     date: "December 31, 2024",
@@ -1340,7 +1433,81 @@ export const projectsData = [
       ],
     },
   },
+  {
+    id: 8,
+    featured: true,
+    slug: "ehakbang-app",
+    title: "eHakbang",
+    date: "July 21, 2026",
+
+    description:
+      "A web-based, AI-powered government journey planner and automation assistant that helps Filipino citizens navigate government requirements, documents, and processes following significant life events.",
+
+    thumbnail:
+      "https://res.cloudinary.com/dxatb3m2q/image/upload/v1798549401/eHakbang-thumbnail_bxk6lq.png",
+
+    status: "Public",
+
+    role: "System Designer",
+    type: "Hackathon Entry",
+    duration: "2 days",
+    team: "Team GoForGold",
+    recognition: "Top 30 Finalist – eGovPH Hackathon 2026",
+
+    githubLink: "https://github.com/lncekent/eHakbang",
+    liveLink: "https://ehakbang.vercel.app",
+    demoLiveLink: "https://youtu.be/XTpfLHfnqVY",
+
+    techStack: [
+      "NEXT.JS",
+      "TYPESCRIPT",
+      "SUPABASE",
+      "EGOVPH API",
+      "OPENAI API",
+    ],
+
+    content: {
+      images: [
+        "https://res.cloudinary.com/dxatb3m2q/image/upload/v1798551559/Screenshot_2026-12-29_205842_mouyev.png",
+      ],
+
+      gallery: [
+        "https://res.cloudinary.com/dxatb3m2q/image/upload/v1798551559/Screenshot_2026-12-29_212713_jxuxm2.png",
+        "https://res.cloudinary.com/dxatb3m2q/image/upload/v1798551560/Screenshot_2026-12-29_213101_jdhflw.png",
+        "https://res.cloudinary.com/dxatb3m2q/image/upload/v1798551562/Screenshot_2026-12-29_213110_wxb2yw.png",
+      ],
+
+      overview:
+        "eHakbang is a web-based, AI-powered government journey planner and automation assistant developed by Team GoForGold for the eGovPH Hackathon 2026. It aims to help Filipino citizens navigate government processes following significant life events, such as getting married, having a baby, losing a job, retiring, becoming a senior citizen or a person with a disability, starting a business, or experiencing a death in the family. Instead of relying solely on word of mouth or searching through scattered information, citizens can use eHakbang to better understand the government requirements, documents, and next steps relevant to their situation. To make our solution more practical and feasible, we also integrated APIs provided by eGovPH, bringing the concept closer to real-world government service applications. Our team's efforts led to our selection as one of the Top 30 finalist teams in the competition.",
+
+      features: [
+        {
+          title: "Life Event-Based Government Journeys",
+          desc: "Designed to guide citizens through government processes based on significant life events, including marriage, childbirth, unemployment, retirement, senior citizen and PWD-related concerns, business registration, and bereavement.",
+        },
+
+        {
+          title: "Government Requirements and Document Guidance",
+          desc: "Helps citizens identify relevant government requirements, necessary documents, and important next steps for the life event they are navigating, making otherwise confusing processes easier to understand.",
+        },
+
+        {
+          title: "AI-Powered Journey Assistance",
+          desc: "Incorporates AI to assist citizens in understanding their government journey and navigating the information and processes associated with their selected life event.",
+        },
+
+        {
+          title: "eGovPH API Integration",
+          desc: "Integrates APIs provided by eGovPH to support the application's government service capabilities and make the proposed solution more practical and grounded in available government services.",
+        },
+      ],
+    },
+  },
 ];
+
+export const projectsByDate = [...projectsData].sort(
+  (a, b) => Date.parse(b.date) - Date.parse(a.date),
+);
 
 export const skillsData = [
   {
