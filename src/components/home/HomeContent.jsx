@@ -1,7 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import BentoCard from "../BentoCard";
-import { achievementsData, projectsData, techStackData } from "@/data";
-import { blogsData } from "@/data";
+import {
+  achievementsData,
+  blogsByDate,
+  projectsData,
+  techStackData,
+} from "@/data";
 import { Link } from "react-router-dom";
 import { Skeleton } from "../ui/skeleton";
 import {
@@ -95,6 +99,8 @@ function Content() {
   const startYear = 2024;
   const currentYear = new Date().getFullYear();
   const experience = currentYear - startYear;
+
+  const highlightedBlogs = blogsByDate.slice(0, 5);
 
   if (isLoading) {
     return (
@@ -352,7 +358,7 @@ function Content() {
             )
           }
         >
-          {blogsData.slice(0, 5).map((post) => (
+          {highlightedBlogs.map((post) => (
             <Link
               key={post.id}
               to={`/blog-selected/${post.slug}`}
