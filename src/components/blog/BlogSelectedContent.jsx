@@ -180,16 +180,18 @@ function BlogSelectedContent() {
           className="animate-in fade-in duration-700 delay-300 fill-mode-both transform-gpu will-change-transform flex flex-col gap-[clamp(1.25rem,1.3vw,4rem)]"
           key={slug}
         >
-          {/* BACK BUTTON */}
-          <button
-            onClick={() => navigate(-1)}
-            className="p-[clamp(0.5rem,0.6vw,2rem)] w-fit rounded-[100px] outline-1 outline-zinc-200  cursor-pointer dark:outline-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 dark:bg-zinc-900/50 transition-colors"
-          >
-            <ChevronLeft
-              strokeWidth={1.5}
-              className="stroke-current w-[clamp(1.25rem,1.5vw,4rem)] h-[clamp(1.25rem,1.5vw,4rem)]"
-            />
-          </button>
+          <div>
+            {/* BACK BUTTON */}
+            <button
+              onClick={() => navigate(-1)}
+              className="p-[clamp(0.5rem,0.6vw,2rem)] w-fit rounded-[100px] outline-1 outline-zinc-200  cursor-pointer dark:outline-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 dark:bg-zinc-900/50 transition-colors mt-3"
+            >
+              <ChevronLeft
+                strokeWidth={1.5}
+                className="stroke-current w-[clamp(1.25rem,1.5vw,4rem)] h-[clamp(1.25rem,1.5vw,4rem)]"
+              />
+            </button>
+          </div>
 
           {/* HEADER */}
           <div className="flex flex-col gap-[clamp(0.75rem,0.85vw,3rem)]">

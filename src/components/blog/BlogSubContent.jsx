@@ -1,7 +1,7 @@
 import BentoCard from "../BentoCard";
 import ContactMe from "../ContactMe";
 import { Link, useParams } from "react-router-dom";
-import { blogsData } from "@/data";
+import { blogsByDate } from "@/data";
 import {
   Pagination,
   PaginationContent,
@@ -41,12 +41,13 @@ function BlogSubContent() {
   let availablePosts = [];
 
   if (slug) {
-    availablePosts = blogsData.filter((post) => post.slug !== slug);
+    availablePosts = blogsByDate.filter((post) => post.slug !== slug);
   } else {
-    availablePosts = blogsData.slice(3);
+    availablePosts = blogsByDate.slice(3);
   }
 
   const totalPages = Math.ceil(availablePosts.length / postsPerPage);
+  
   const startIndex = (currentPage - 1) * postsPerPage;
   const currentPosts = availablePosts.slice(
     startIndex,

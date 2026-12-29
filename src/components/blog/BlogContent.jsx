@@ -1,14 +1,14 @@
 import BentoCard from "../BentoCard";
 import { Link } from "react-router-dom";
-import { blogsData } from "@/data";
+import { blogsByDate } from "@/data";
 import { useState, useEffect } from "react";
 import { Skeleton } from "../ui/skeleton";
 import { BookOpen, Clock } from "lucide-react";
 let isLoaded = false;
 
 function BlogContent() {
-  const featuredPost = blogsData[0];
-  const otherPosts = blogsData.slice(1, 3);
+  const featuredPost = blogsByDate[0];
+  const otherPosts = blogsByDate.slice(1, 3);
 
   const [isLoading, setIsLoading] = useState(!isLoaded);
 
