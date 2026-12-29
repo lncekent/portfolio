@@ -8,6 +8,7 @@ import {
   ChartColumnStacked,
   Calendar,
   GitFork,
+  Globe,
   TvMinimalPlay,
 } from "lucide-react";
 
@@ -15,6 +16,23 @@ const loadedProjects = new Set();
 
 function ProjectSelectedContent({ project }) {
   const navigate = useNavigate();
+
+  const projectActions = [
+    project.githubLink && {
+      key: "github",
+      href: project.githubLink,
+      label: "View Source Code",
+      icon: GitFork,
+      variant: "primary",
+    },
+    project.demoLiveLink && {
+      key: "demo",
+      href: project.demoLiveLink,
+      label: "Live Demo",
+      icon: TvMinimalPlay,
+      variant: "secondary",
+    },
+  ].filter(Boolean);
 
   const [isLoading, setIsLoading] = useState(!loadedProjects.has(project.id));
 
@@ -36,13 +54,20 @@ function ProjectSelectedContent({ project }) {
       <div>
         <BentoCard>
           <div className="flex flex-col gap-[clamp(1.25rem,1.3vw,4rem)]">
-            <Skeleton className="w-[clamp(2.5rem,2.8vw,8rem)] h-[clamp(2.5rem,2.8vw,8rem)] rounded-full" />
+            <div className="flex justify-between items-center mt-4">
+              <div className="flex gap-3">
+                <Skeleton className="w-[clamp(2.5rem,2.8vw,8rem)] h-[clamp(2.5rem,2.8vw,8rem)] rounded-full" />
+                <div className="flex items-center gap-[clamp(0.75rem,0.85vw,3rem)]">
+                  <Skeleton className="h-[clamp(30px,2.6vw,9rem)] w-[clamp(8rem,24vw,40rem)]" />
+                  <Skeleton className="h-[clamp(1.5rem,1.7vw,5rem)] w-20 rounded-4xl" />
+                </div>
+              </div>
+              {project.liveLink && (
+                <Skeleton className="h-[clamp(2.25rem,2.5vw,6rem)] w-[clamp(2.25rem,7vw,14rem)] rounded-2xl" />
+              )}
+            </div>
 
             <div className="flex flex-col gap-[clamp(0.75rem,0.85vw,3rem)]">
-              <div className="flex items-center gap-[clamp(0.75rem,0.85vw,3rem)]">
-                <Skeleton className="h-[clamp(2rem,2.2vw,6rem)] w-3/4 lg:w-1/2" />
-                <Skeleton className="h-[clamp(1.5rem,1.7vw,5rem)] w-20 rounded-4xl" />
-              </div>
               <div className="flex flex-wrap gap-[clamp(0.5rem,0.6vw,2rem)]">
                 <Skeleton className="h-[clamp(1.25rem,1.4vw,4rem)] w-16" />
                 <Skeleton className="h-[clamp(1.25rem,1.4vw,4rem)] w-20" />
@@ -50,7 +75,10 @@ function ProjectSelectedContent({ project }) {
               </div>
               <div className="flex flex-col gap-[clamp(0.75rem,0.85vw,3rem)] mt-[clamp(0.25rem,0.3vw,1.5rem)]">
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="flex gap-[clamp(0.75rem,0.9vw,3rem)] items-center">
+                  <div
+                    key={i}
+                    className="flex gap-[clamp(0.75rem,0.9vw,3rem)] items-center"
+                  >
                     <Skeleton className="w-[clamp(1rem,1.5vw,4rem)] h-[clamp(1rem,1.5vw,4rem)] rounded-full" />
                     <Skeleton className="h-[clamp(1.25rem,1.4vw,4rem)] w-[clamp(8rem,9vw,25rem)]" />
                   </div>
@@ -63,8 +91,12 @@ function ProjectSelectedContent({ project }) {
             </div>
 
             <div className="flex flex-wrap gap-[clamp(0.75rem,0.85vw,3rem)] pt-[clamp(0.5rem,0.6vw,2rem)]">
-              <Skeleton className="h-[clamp(2.5rem,2.8vw,8rem)] w-[clamp(10rem,11vw,30rem)] rounded-[100px]" />
-              <Skeleton className="h-[clamp(2.5rem,2.8vw,8rem)] w-[clamp(8rem,9vw,25rem)] rounded-[100px]" />
+              {projectActions.map((action) => (
+                <Skeleton
+                  key={action.key}
+                  className={`h-[clamp(2.5rem,2.8vw,8rem)] ${action.variant === "primary" ? "w-[clamp(10rem,11vw,30rem)]" : "w-[clamp(8rem,9vw,25rem)]"} rounded-[100px]`}
+                />
+              ))}
             </div>
 
             <div className="flex flex-col gap-[clamp(1.5rem,1.6vw,4rem)] pt-[clamp(1rem,1.1vw,3rem)]">
@@ -88,31 +120,50 @@ function ProjectSelectedContent({ project }) {
     <div>
       <BentoCard>
         <div className="animate-in fade-in duration-700 delay-300 fill-mode-both transform-gpu will-change-transform flex flex-col gap-[clamp(1.25rem,1.3vw,4rem)]">
-          <button onClick={() => navigate(-1)}>
-            <div className="p-[clamp(0.5rem,0.6vw,2rem)] w-fit rounded-[100px] outline-1 outline-zinc-200 cursor-pointer dark:outline-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors  dark:bg-zinc-900/50">
-              <ChevronLeft
-                strokeWidth={1.5}
-                className="stroke-black dark:stroke-white w-[clamp(1.25rem,1.5vw,4rem)] h-[clamp(1.25rem,1.5vw,4rem)]"
-              />
+          <div className="flex justify-between items-center mt-4">
+            <div className="flex gap-3">
+              <button onClick={() => navigate(-1)}>
+                <div className="p-[clamp(0.5rem,0.6vw,2rem)] w-fit rounded-[100px] outline-1 outline-zinc-200 cursor-pointer dark:outline-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors  dark:bg-zinc-900/50">
+                  <ChevronLeft
+                    strokeWidth={1.5}
+                    className="stroke-black dark:stroke-white w-[clamp(1.25rem,1.5vw,4rem)] h-[clamp(1.25rem,1.5vw,4rem)]"
+                  />
+                </div>
+              </button>
+              <div className="flex items-center gap-[clamp(0.75rem,0.85vw,3rem)]">
+                <h1 className="font-semibold text-[clamp(30px,2.6vw,9rem)] text-zinc-900 dark:text-zinc-100">
+                  {project.title}
+                </h1>
+                {project.status === "Public" ? (
+                  <p className="text-[#35BF46] text-[clamp(12px,1vw,3.5rem)] px-[clamp(0.60rem,0.85vw,3rem)] border py-[clamp(0.10rem,0.3vw,1.5rem)] rounded-4xl border-[#C2F49E] bg-[#F6FFDD]">
+                    Public
+                  </p>
+                ) : (
+                  <p className="text-zinc-500 text-[clamp(14px,1vw,3.5rem)] px-[clamp(0.75rem,0.85vw,3rem)] border py-[clamp(0.25rem,0.3vw,1.5rem)] rounded-4xl border-zinc-300 bg-zinc-100 dark:bg-zinc-800 dark:border-zinc-700">
+                    Private
+                  </p>
+                )}
+              </div>
             </div>
-          </button>
+            {project.liveLink && (
+              <a
+                href={project.liveLink}
+                className="flex py-2 lg:px-4 px-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 items-center gap-1 rounded-2xl outline-1 hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors cursor-pointer"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Globe
+                  strokeWidth={1.5}
+                  className="w-[clamp(1.1rem,1.5vw,4rem)] h-[clamp(1.1rem,1.5vw,4rem)]"
+                />{" "}
+                <span className="text-[clamp(14px,1vw,3.5rem)] lg:block hidden">
+                  Visit Website
+                </span>
+              </a>
+            )}
+          </div>
 
           <div className="flex flex-col gap-[clamp(0.75rem,0.85vw,3rem)]">
-            <div className="flex items-center gap-[clamp(0.75rem,0.85vw,3rem)]">
-              <h1 className="font-semibold text-[clamp(30px,2.6vw,9rem)] text-zinc-900 dark:text-zinc-100">
-                {project.title}
-              </h1>
-              {project.status === "Public" ? (
-                <p className="text-[#35BF46] text-[clamp(14px,1vw,3.5rem)] px-[clamp(0.75rem,0.85vw,3rem)] border py-[clamp(0.25rem,0.3vw,1.5rem)] rounded-4xl border-[#C2F49E] bg-[#F6FFDD]">
-                  Public
-                </p>
-              ) : (
-                <p className="text-zinc-500 text-[clamp(14px,1vw,3.5rem)] px-[clamp(0.75rem,0.85vw,3rem)] border py-[clamp(0.25rem,0.3vw,1.5rem)] rounded-4xl border-zinc-300 bg-zinc-100 dark:bg-zinc-800 dark:border-zinc-700">
-                  Private
-                </p>
-              )}
-            </div>
-
             <div className="flex flex-wrap gap-[clamp(0.5rem,0.6vw,2rem)]">
               {project.techStack?.map((tech) => (
                 <p
@@ -172,34 +223,24 @@ function ProjectSelectedContent({ project }) {
           )}
 
           <div className="flex flex-wrap gap-[clamp(0.75rem,0.85vw,3rem)] pt-[clamp(0.5rem,0.6vw,2rem)]">
-            {project.githubLink && (
-              <a
-                href={project.githubLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-[clamp(0.5rem,0.6vw,2rem)] px-[clamp(1.25rem,1.4vw,4rem)] py-[clamp(0.625rem,0.75vw,2rem)] bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-[clamp(14px,1vw,3.5rem)] font-medium rounded-[100px] hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors"
-              >
-                <GitFork
-                  strokeWidth={1.5}
-                  className="w-[clamp(1.1rem,1.3vw,3.5rem)] h-[clamp(1.1rem,1.3vw,3.5rem)]"
-                />
-                View Source Code
-              </a>
-            )}
-            {project.liveLink && (
-              <a
-                href={project.liveLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-[clamp(0.5rem,0.6vw,2rem)] px-[clamp(1.25rem,1.4vw,4rem)] py-[clamp(0.625rem,0.75vw,2rem)] bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-300 dark:border-zinc-700 text-[clamp(14px,1vw,3.5rem)] font-medium rounded-[100px] hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
-              >
-                <TvMinimalPlay
-                  strokeWidth={1.5}
-                  className="w-[clamp(1.1rem,1.3vw,3.5rem)] h-[clamp(1.1rem,1.3vw,3.5rem)]"
-                />
-                Live Demo
-              </a>
-            )}
+            {projectActions.map((action) => {
+              const ActionIcon = action.icon;
+              return (
+                <a
+                  key={action.key}
+                  href={action.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`flex items-center gap-[clamp(0.5rem,0.6vw,2rem)] px-[clamp(1.25rem,1.4vw,4rem)] py-[clamp(0.625rem,0.75vw,2rem)] text-[clamp(14px,1vw,3.5rem)] font-medium rounded-[100px] transition-colors ${action.variant === "primary" ? "bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-100" : "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800"}`}
+                >
+                  <ActionIcon
+                    strokeWidth={1.5}
+                    className="w-[clamp(1.1rem,1.3vw,3.5rem)] h-[clamp(1.1rem,1.3vw,3.5rem)]"
+                  />
+                  {action.label}
+                </a>
+              );
+            })}
           </div>
 
           <div className="flex flex-col gap-[clamp(1.5rem,1.6vw,4rem)] pt-[clamp(1rem,1.1vw,3rem)]">

@@ -1,6 +1,6 @@
 import BentoCard from "../BentoCard";
 import { Link } from "react-router-dom";
-import { projectsData } from "@/data";
+import { projectsByDate } from "@/data";
 import ProjectSubContent from "./ProjectSubContent";
 import { useState, useEffect } from "react";
 import { Skeleton } from "../ui/skeleton";
@@ -9,8 +9,12 @@ import { Pin, ArrowRight, Clock } from "lucide-react";
 let isLoaded = false;
 
 function ProjectsContent() {
-  const featuredProjects = projectsData.slice(0, 3);
-  const otherProjects = projectsData.slice(3);
+  const featuredProjects = projectsByDate.filter(
+    (project) => project.featured === true,
+  );
+  const otherProjects = projectsByDate.filter(
+    (project) => project.featured !== true,
+  );
 
   const [isLoading, setIsLoading] = useState(!isLoaded);
 
@@ -33,9 +37,9 @@ function ProjectsContent() {
           className="w-full relative "
         >
           <div className="grid lg:grid-cols-3 grid-cols-1 gap-[clamp(0.75rem,0.85vw,3rem)]">
-            {[1, 2, 3].map((i) => (
+            {featuredProjects.map((project) => (
               <div
-                key={i}
+                key={project.id}
                 className="w-full h-full flex flex-col bg-white dark:bg-zinc-900/50 rounded-[10px] border border-zinc-200 dark:border-zinc-800 overflow-hidden"
               >
                 <div className="w-full aspect-video bg-zinc-100 dark:bg-zinc-800 overflow-hidden relative border-b border-zinc-100 dark:border-zinc-800 shrink-0">
