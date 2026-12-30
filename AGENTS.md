@@ -22,7 +22,8 @@ This repository powers [lancekent.dev](https://lancekent.dev/). Preserve one per
 
 ## Development conventions
 
-- Use React 19, JavaScript/JSX, functional components, hooks, React Router and Tailwind v4. Reuse the existing components. Leave shared shadcn primitives in `src/components/ui/` unchanged.
+- Use React 19, JavaScript/JSX, functional components, hooks, React Router and Tailwind v4.
+- Before creating a component, search `src/components/`, including the shadcn primitives in `src/components/ui/`, and check how similar features use them. Reuse or compose existing components when they fit so spacing, alignment, responsive behavior and animations stay consistent. Leave shared shadcn primitives unchanged.
 - Keep content in `src/data.jsx`. Derive views from existing records. Preserve stable slugs, existing URLs, team credits and verified outcomes. Keep client data, credentials and unpublished material out of commits and screenshots.
 - Preserve the bento layout, keyboard access, mobile drawer, class-based dark mode, loading states and responsive behavior. Avoid unrelated formatting, dependency changes and layout rewrites.
 

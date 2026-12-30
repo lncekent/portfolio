@@ -1045,11 +1045,19 @@ export const blogsByDate = [...blogsData].sort(
   (a, b) => Date.parse(b.date) - Date.parse(a.date),
 );
 
+export const projectCategories = [
+  { value: "", label: "All Projects" },
+  { value: "software", label: "Software Development" },
+  { value: "ai", label: "AI Engineering" },
+  { value: "automation", label: "AI Automation" },
+];
+
 export const projectsData = [
   {
     id: 1,
     featured: true,
     slug: "plantcam",
+    categories: ["software", "ai"],
     title: "PlantCam",
     date: "May 11, 2026",
     description:
@@ -1115,6 +1123,7 @@ export const projectsData = [
     id: 2,
     featured: false,
     slug: "birims",
+    categories: ["software"],
     title: "BIRIMS",
     date: "December 17, 2025",
     description:
@@ -1176,6 +1185,7 @@ export const projectsData = [
     id: 3,
     featured: true,
     slug: "my-portfolio",
+    categories: ["software"],
     title: "Lance Kent",
     date: "April 5, 2026",
     description:
@@ -1236,6 +1246,7 @@ export const projectsData = [
     id: 4,
     featured: false,
     slug: "bakehub",
+    categories: ["software"],
     title: "Bakehub",
     date: "December 13, 2025",
     description:
@@ -1292,6 +1303,7 @@ export const projectsData = [
     id: 5,
     featured: false,
     slug: "belveth",
+    categories: ["software"],
     title: "Belveth Boutique",
     date: "December 15, 2023",
     description:
@@ -1340,6 +1352,7 @@ export const projectsData = [
     id: 6,
     featured: false,
     slug: "book-buddy",
+    categories: ["software"],
     title: "Book Buddy",
     date: "December 31, 2024",
     description:
@@ -1387,6 +1400,7 @@ export const projectsData = [
     id: 7,
     featured: false,
     slug: "arduino-integrated-system",
+    categories: ["software"],
     title: "5-in-1 Smart Arduino System",
     date: "December 31, 2024",
     description:
@@ -1437,6 +1451,7 @@ export const projectsData = [
     id: 8,
     featured: true,
     slug: "ehakbang-app",
+    categories: ["software", "ai"],
     title: "eHakbang",
     date: "July 21, 2026",
 
