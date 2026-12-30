@@ -11,6 +11,7 @@ let isLoaded = false;
 function ProjectSubContent({
   className = "",
   projectList = [],
+  isProjectListLoading = false,
   showViewAll = false,
 }) {
   // Dark mode detection for calendar
@@ -112,6 +113,38 @@ function ProjectSubContent({
     }
   }, []);
 
+  const otherProjectsSkeleton = (isLoading || isProjectListLoading) && projectList.length > 0 && (
+    <BentoCard
+      title={"Other Projects"}
+      icon={<FolderGit2 className="stroke-black" />}
+      className="w-full"
+    >
+      <div className="flex flex-col gap-[clamp(0.75rem,0.9vw,2.5rem)] w-full">
+        <div
+          className={`flex flex-col w-full gap-[clamp(0.75rem,0.85vw,3rem)] ${className}`}
+        >
+          {projectList.map((project) => (
+            <div
+              key={project.id}
+              className="px-[clamp(0.75rem,1vw,3rem)] w-full rounded-[10px] py-[clamp(1rem,1.1vw,3rem)] flex border-[.50px] border-border flex-col"
+            >
+              <div className="flex gap-[clamp(0.5rem,0.6vw,2rem)] w-full items-start">
+                <Skeleton className="w-[clamp(1.5rem,1.7vw,5rem)] h-[clamp(1.5rem,1.7vw,5rem)] shrink-0" />
+                <div className="flex flex-col gap-[clamp(0.375rem,0.45vw,1.5rem)] flex-1 w-full mt-[clamp(0.125rem,0.2vw,1rem)]">
+                  <div className="flex gap-[clamp(0.5rem,0.6vw,2rem)] items-center justify-between w-full">
+                    <Skeleton className="h-[clamp(1.25rem,1.4vw,4rem)] w-1/2" />
+                    <Skeleton className="h-[clamp(1rem,1.1vw,3rem)] w-12 rounded-[10px]" />
+                  </div>
+                  <Skeleton className="h-[clamp(0.75rem,0.85vw,2.5rem)] w-1/3" />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </BentoCard>
+  );
+
   if (isLoading) {
     return (
       <div className="grid gap-[clamp(0.75rem,0.85vw,3rem)]">
@@ -206,37 +239,7 @@ function ProjectSubContent({
           )}
         </BentoCard>
 
-        {projectList.length > 0 && (
-          <BentoCard
-            title={"Other Projects"}
-            icon={<FolderGit2 className="stroke-black" />}
-            className="w-full"
-          >
-            <div className="flex flex-col gap-[clamp(0.75rem,0.9vw,2.5rem)] w-full">
-              <div
-                className={`flex flex-col w-full gap-[clamp(0.75rem,0.85vw,3rem)] ${className}`}
-              >
-                {[1, 2, 3, 4].map((i) => (
-                  <div
-                    key={i}
-                    className="px-[clamp(0.75rem,1vw,3rem)] w-full rounded-[10px] py-[clamp(1rem,1.1vw,3rem)] flex border-[.50px] border-border flex-col"
-                  >
-                    <div className="flex gap-[clamp(0.5rem,0.6vw,2rem)] w-full items-start">
-                      <Skeleton className="w-[clamp(1.5rem,1.7vw,5rem)] h-[clamp(1.5rem,1.7vw,5rem)] shrink-0" />
-                      <div className="flex flex-col gap-[clamp(0.375rem,0.45vw,1.5rem)] flex-1 w-full mt-[clamp(0.125rem,0.2vw,1rem)]">
-                        <div className="flex gap-[clamp(0.5rem,0.6vw,2rem)] items-center justify-between w-full">
-                          <Skeleton className="h-[clamp(1.25rem,1.4vw,4rem)] w-1/2" />
-                          <Skeleton className="h-[clamp(1rem,1.1vw,3rem)] w-12 rounded-[10px]" />
-                        </div>
-                        <Skeleton className="h-[clamp(0.75rem,0.85vw,2.5rem)] w-1/3" />
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </BentoCard>
-        )}
+        {otherProjectsSkeleton}
 
         <BentoCard
           title="Contact Me"
@@ -471,7 +474,7 @@ function ProjectSubContent({
       </BentoCard>
 
       {/* Other Projects */}
-      {projectList.length > 0 && (
+      {isProjectListLoading ? otherProjectsSkeleton : projectList.length > 0 && (
         <BentoCard
           title={"Other Projects"}
           icon={<FolderGit2 className="stroke-black" />}
@@ -479,7 +482,7 @@ function ProjectSubContent({
         >
           <div
             key="psc-opts"
-            className="animate-in fade-in duration-700 delay-200 fill-mode-both transform-gpu will-change-transform flex flex-col gap-[clamp(0.75rem,0.9vw,2.5rem)] w-full"
+            className="animate-in fade-in duration-500 motion-reduce:animate-none fill-mode-both transform-gpu will-change-transform flex flex-col gap-[clamp(0.75rem,0.9vw,2.5rem)] w-full"
           >
             <div
               className={`flex-col w-full gap-[clamp(0.75rem,0.85vw,3rem)] ${className}`}

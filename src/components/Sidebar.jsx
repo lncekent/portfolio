@@ -1,11 +1,16 @@
 import { Switch } from "./ui/switch";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "./ui/accordion";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { useState, useEffect, useId, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { projectCategories } from "@/data";
 import { useProjectFilter } from "@/lib/useProjectFilter";
 import {
-  ChevronDown,
   Download,
   House,
   User,
@@ -17,47 +22,42 @@ import {
 } from "lucide-react";
 
 function ProjectsMenu({ active, onNavigate }) {
-  const [expanded, setExpanded] = useState(active);
-  const menuId = useId();
   const { selectedCategory, projectsLink } = useProjectFilter();
 
   return (
-    <>
-      <button
-        type="button"
-        aria-expanded={expanded}
-        aria-controls={menuId}
-        onClick={() => setExpanded(!expanded)}
-        className={cn(
-          "flex w-full cursor-pointer items-center justify-between gap-1 px-3 py-3 text-sm focus-visible:outline-2 focus-visible:outline-foreground md:p-[clamp(0.75rem,0.9vw,3rem)] md:text-[clamp(1rem,1.1vw,4rem)]",
-          active
-            ? "bg-secondary text-[#3FA6F4]"
-            : "text-foreground hover:bg-secondary hover:text-[#7abdf0]",
-        )}
-      >
-        <span className="flex items-center gap-2.5 md:gap-[clamp(0.5rem,0.7vw,2.5rem)]">
-          <FolderGit2 strokeWidth={1.5} className="size-4 md:size-[clamp(1.25rem,1.4vw,5rem)]" />
-          Projects
-        </span>
-        <ChevronDown
-          className={cn("size-[1.1em] shrink-0 transition-transform", expanded && "rotate-180")}
-        />
-      </button>
-      <ul id={menuId} hidden={!expanded} className="my-1 ml-[clamp(1.25rem,1.55vw,5rem)] border-l">
-        {projectCategories.map(({ value, label }) => (
-          <li key={value}>
-            <Link
-              to={projectsLink(value)}
-              aria-current={selectedCategory === value ? "page" : undefined}
-              onClick={onNavigate}
-              className="block border-l-2 border-transparent py-2 pl-3 pr-1 text-[clamp(13px,0.95vw,3.5rem)] leading-snug text-zinc-600 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-foreground aria-[current=page]:border-[#3FA6F4] aria-[current=page]:bg-secondary aria-[current=page]:font-semibold aria-[current=page]:text-blue-700 dark:text-zinc-300 dark:aria-[current=page]:text-blue-300"
-            >
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </>
+    <Accordion type="single" collapsible defaultValue={active ? "projects" : ""}>
+      <AccordionItem value="projects">
+        <AccordionTrigger
+          className={cn(
+            "w-full items-center gap-1 rounded-none px-3 font-normal transition-colors focus-visible:ring-inset focus-visible:ring-foreground md:p-[clamp(0.75rem,0.9vw,3rem)] md:text-[clamp(1rem,1.1vw,4rem)] [&>svg]:size-[1.1em] [&>svg]:translate-y-0 [&>svg]:text-current",
+            active
+              ? "bg-secondary text-[#3FA6F4]"
+              : "text-foreground hover:bg-secondary hover:text-[#7abdf0]",
+          )}
+        >
+          <span className="flex items-center gap-2.5 md:gap-[clamp(0.5rem,0.7vw,2.5rem)]">
+            <FolderGit2 strokeWidth={1.5} className="size-4 md:size-[clamp(1.25rem,1.4vw,5rem)]" />
+            Projects
+          </span>
+        </AccordionTrigger>
+        <AccordionContent className="py-1">
+          <ul className="ml-[clamp(1.25rem,1.55vw,5rem)] border-l">
+            {projectCategories.map(({ value, label }) => (
+              <li key={value}>
+                <Link
+                  to={projectsLink(value)}
+                  aria-current={selectedCategory === value ? "page" : undefined}
+                  onClick={onNavigate}
+                  className="block border-l-2 border-transparent py-2 pl-3 pr-1 text-[clamp(13px,0.95vw,3.5rem)] leading-snug text-zinc-600 hover:bg-secondary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground aria-[current=page]:border-[#3FA6F4] aria-[current=page]:bg-secondary aria-[current=page]:font-semibold aria-[current=page]:text-blue-700 dark:text-zinc-300 dark:aria-[current=page]:text-blue-300"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
   );
 }
 

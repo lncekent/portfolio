@@ -1,5 +1,5 @@
 import BentoCard from "../BentoCard";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { projectsByDate } from "@/data";
 import { useProjectFilter } from "@/lib/useProjectFilter";
 import ProjectSubContent from "./ProjectSubContent";
@@ -11,6 +11,7 @@ let isLoaded = false;
 
 function ProjectsContent() {
   const { selectedCategory, projectsLink } = useProjectFilter();
+  const { key: navigationKey } = useLocation();
   const results = useRef(null);
 
   const matchingProjects = selectedCategory
@@ -25,30 +26,30 @@ function ProjectsContent() {
     (project) => project.featured !== true,
   );
 
-  const [isLoading, setIsLoading] = useState(!isLoaded);
+  const [loadedKey, setLoadedKey] = useState(null);
+  const isLoading = loadedKey !== navigationKey;
 
   useEffect(() => {
     // Desktop scrolls the results pane, while smaller screens scroll the page.
     results.current.scrollTop = 0;
     window.scrollTo(0, 0);
-  }, [selectedCategory]);
+  }, [navigationKey]);
 
   useEffect(() => {
-    if (!isLoaded) {
-      const timer = setTimeout(() => {
-        isLoaded = true;
-        setIsLoading(false);
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
-  }, []);
+    const timer = setTimeout(() => {
+      isLoaded = true;
+      setLoadedKey(navigationKey);
+    }, isLoaded ? 300 : 1000);
+    return () => clearTimeout(timer);
+  }, [navigationKey]);
 
   return (
     <div
       ref={results}
+      aria-busy={isLoading}
       tabIndex={-1}
       className={`w-full h-full lg:pr-[clamp(12px,0.85vw,3rem)] px-3 lg:px-0 py-[clamp(12px,0.85vw,3rem)] overflow-y-auto no-scrollbar overflow-hidden flex flex-col gap-[clamp(0.75rem,0.85vw,3rem)] ${
-        isLoading ? "min-h-[101vh]" : "min-h-[calc(100dvh-4.25rem)] md:min-h-dvh lg:min-h-0"
+        loadedKey === null ? "min-h-[101vh]" : "min-h-[calc(100dvh-4.25rem)] md:min-h-dvh lg:min-h-0"
       }`}
     >
       {(featuredProjects.length > 0 || matchingProjects.length === 0) && (
@@ -57,7 +58,12 @@ function ProjectsContent() {
           icon={<Pin className="stroke-black" />}
           className="w-full relative "
         >
-          {isLoading ? (
+          {isLoading && matchingProjects.length === 0 ? (
+            <div className="flex flex-col items-center gap-3 py-4">
+              <Skeleton className="h-5 w-72 max-w-full" />
+              <Skeleton className="h-9 w-36 rounded-[10px]" />
+            </div>
+          ) : isLoading ? (
             <div className="grid lg:grid-cols-3 grid-cols-1 gap-[clamp(0.75rem,0.85vw,3rem)]">
               {featuredProjects.map((project) => (
                 <div
@@ -87,7 +93,7 @@ function ProjectsContent() {
               ))}
             </div>
           ) : matchingProjects.length === 0 ? (
-            <div className="flex flex-col items-center gap-3 py-4 text-center text-[clamp(14px,1vw,3rem)]">
+            <div className="animate-in fade-in duration-500 motion-reduce:animate-none flex flex-col items-center gap-3 py-4 text-center text-[clamp(14px,1vw,3rem)]">
               <p role="status">No published projects in this category yet.</p>
               <Link
                 to={projectsLink()}
@@ -99,8 +105,7 @@ function ProjectsContent() {
             </div>
           ) : (
             <div
-              key="feat-grid-m"
-              className="animate-in fade-in duration-700 delay-150 fill-mode-both transform-gpu will-change-transform grid lg:grid-cols-3 grid-cols-1 gap-[clamp(0.75rem,0.85vw,3rem)]"
+              className="animate-in fade-in duration-500 motion-reduce:animate-none fill-mode-both transform-gpu will-change-transform grid lg:grid-cols-3 grid-cols-1 gap-[clamp(0.75rem,0.85vw,3rem)]"
             >
               {featuredProjects.map((post) => (
                 <Link
@@ -147,6 +152,7 @@ function ProjectsContent() {
 
       <ProjectSubContent
         className="w-full grid lg:grid-cols-4"
+        isProjectListLoading={isLoading}
         projectList={otherProjects}
       />
     </div>
