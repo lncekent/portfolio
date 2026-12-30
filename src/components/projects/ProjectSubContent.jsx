@@ -206,35 +206,37 @@ function ProjectSubContent({
           )}
         </BentoCard>
 
-        <BentoCard
-          title={"Other Projects"}
-          icon={<FolderGit2 className="stroke-black" />}
-          className="w-full"
-        >
-          <div className="flex flex-col gap-[clamp(0.75rem,0.9vw,2.5rem)] w-full">
-            <div
-              className={`flex flex-col w-full gap-[clamp(0.75rem,0.85vw,3rem)] ${className}`}
-            >
-              {[1, 2, 3, 4].map((i) => (
-                <div
-                  key={i}
-                  className="px-[clamp(0.75rem,1vw,3rem)] w-full rounded-[10px] py-[clamp(1rem,1.1vw,3rem)] flex border-[.50px] border-border flex-col"
-                >
-                  <div className="flex gap-[clamp(0.5rem,0.6vw,2rem)] w-full items-start">
-                    <Skeleton className="w-[clamp(1.5rem,1.7vw,5rem)] h-[clamp(1.5rem,1.7vw,5rem)] shrink-0" />
-                    <div className="flex flex-col gap-[clamp(0.375rem,0.45vw,1.5rem)] flex-1 w-full mt-[clamp(0.125rem,0.2vw,1rem)]">
-                      <div className="flex gap-[clamp(0.5rem,0.6vw,2rem)] items-center justify-between w-full">
-                        <Skeleton className="h-[clamp(1.25rem,1.4vw,4rem)] w-1/2" />
-                        <Skeleton className="h-[clamp(1rem,1.1vw,3rem)] w-12 rounded-[10px]" />
+        {projectList.length > 0 && (
+          <BentoCard
+            title={"Other Projects"}
+            icon={<FolderGit2 className="stroke-black" />}
+            className="w-full"
+          >
+            <div className="flex flex-col gap-[clamp(0.75rem,0.9vw,2.5rem)] w-full">
+              <div
+                className={`flex flex-col w-full gap-[clamp(0.75rem,0.85vw,3rem)] ${className}`}
+              >
+                {[1, 2, 3, 4].map((i) => (
+                  <div
+                    key={i}
+                    className="px-[clamp(0.75rem,1vw,3rem)] w-full rounded-[10px] py-[clamp(1rem,1.1vw,3rem)] flex border-[.50px] border-border flex-col"
+                  >
+                    <div className="flex gap-[clamp(0.5rem,0.6vw,2rem)] w-full items-start">
+                      <Skeleton className="w-[clamp(1.5rem,1.7vw,5rem)] h-[clamp(1.5rem,1.7vw,5rem)] shrink-0" />
+                      <div className="flex flex-col gap-[clamp(0.375rem,0.45vw,1.5rem)] flex-1 w-full mt-[clamp(0.125rem,0.2vw,1rem)]">
+                        <div className="flex gap-[clamp(0.5rem,0.6vw,2rem)] items-center justify-between w-full">
+                          <Skeleton className="h-[clamp(1.25rem,1.4vw,4rem)] w-1/2" />
+                          <Skeleton className="h-[clamp(1rem,1.1vw,3rem)] w-12 rounded-[10px]" />
+                        </div>
+                        <Skeleton className="h-[clamp(0.75rem,0.85vw,2.5rem)] w-1/3" />
                       </div>
-                      <Skeleton className="h-[clamp(0.75rem,0.85vw,2.5rem)] w-1/3" />
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        </BentoCard>
+          </BentoCard>
+        )}
 
         <BentoCard
           title="Contact Me"
@@ -261,8 +263,6 @@ function ProjectSubContent({
       </div>
     );
   }
-
-  if (!projectList || projectList.length === 0) return null;
 
   return (
     <div className="grid gap-[clamp(0.75rem,0.85vw,3rem)]">
@@ -471,64 +471,66 @@ function ProjectSubContent({
       </BentoCard>
 
       {/* Other Projects */}
-      <BentoCard
-        title={"Other Projects"}
-        icon={<FolderGit2 className="stroke-black" />}
-        className="w-full"
-      >
-        <div
-          key="psc-opts"
-          className="animate-in fade-in duration-700 delay-200 fill-mode-both transform-gpu will-change-transform flex flex-col gap-[clamp(0.75rem,0.9vw,2.5rem)] w-full"
+      {projectList.length > 0 && (
+        <BentoCard
+          title={"Other Projects"}
+          icon={<FolderGit2 className="stroke-black" />}
+          className="w-full"
         >
           <div
-            className={`flex-col w-full gap-[clamp(0.75rem,0.85vw,3rem)] ${className}`}
+            key="psc-opts"
+            className="animate-in fade-in duration-700 delay-200 fill-mode-both transform-gpu will-change-transform flex flex-col gap-[clamp(0.75rem,0.9vw,2.5rem)] w-full"
           >
-            {projectList.map((project) => (
-              <Link
-                key={project.id}
-                to={`/projects-selected/${project.slug}`}
-                className="px-[clamp(0.75rem,1vw,3rem)] w-full rounded-[10px] py-[clamp(1rem,1.1vw,3rem)] flex border-[.50px] border-border cursor-pointer bg-white dark:bg-zinc-900/50 flex-col"
-              >
-                <div className="flex gap-[clamp(0.5rem,0.6vw,2rem)] w-full items-start ">
-                  <BookMarked
-                    strokeWidth={1.5}
-                    className="stroke-black dark:invert w-[clamp(1.25rem,1.4vw,4rem)] h-[clamp(1.25rem,1.4vw,4rem)] shrink-0"
-                  />
-                  <div className="flex flex-col gap-[clamp(0.125rem,0.2vw,1rem)] flex-1 w-full overflow-hidden">
-                    <div className="flex gap-[clamp(0.5rem,0.6vw,2rem)] items-center justify-between w-full">
-                      <span className="font-semibold text-[clamp(16px,1.1vw,4rem)] line-clamp-1 ">
-                        {project.title}
-                      </span>
-                      {project.status === "Public" ? (
-                        <p className="text-[#35BF46] text-[clamp(11px,0.8vw,2.5rem)] px-[clamp(0.5rem,0.6vw,2rem)] border py-[clamp(0.125rem,0.2vw,1rem)] rounded-[10px] border-[#C2F49E] bg-[#F6FFDD] shrink-0">
-                          Public
-                        </p>
-                      ) : (
-                        <p className="text-zinc-500 text-[clamp(11px,0.8vw,2.5rem)] px-[clamp(0.5rem,0.6vw,2rem)] border py-[clamp(0.125rem,0.2vw,1rem)] rounded-[10px] border-zinc-300 bg-zinc-100 dark:bg-zinc-800 dark:border-zinc-700 shrink-0">
-                          Private
-                        </p>
-                      )}
+            <div
+              className={`flex-col w-full gap-[clamp(0.75rem,0.85vw,3rem)] ${className}`}
+            >
+              {projectList.map((project) => (
+                <Link
+                  key={project.id}
+                  to={`/projects-selected/${project.slug}`}
+                  className="px-[clamp(0.75rem,1vw,3rem)] w-full rounded-[10px] py-[clamp(1rem,1.1vw,3rem)] flex border-[.50px] border-border cursor-pointer bg-white dark:bg-zinc-900/50 flex-col"
+                >
+                  <div className="flex gap-[clamp(0.5rem,0.6vw,2rem)] w-full items-start ">
+                    <BookMarked
+                      strokeWidth={1.5}
+                      className="stroke-black dark:invert w-[clamp(1.25rem,1.4vw,4rem)] h-[clamp(1.25rem,1.4vw,4rem)] shrink-0"
+                    />
+                    <div className="flex flex-col gap-[clamp(0.125rem,0.2vw,1rem)] flex-1 w-full overflow-hidden">
+                      <div className="flex gap-[clamp(0.5rem,0.6vw,2rem)] items-center justify-between w-full">
+                        <span className="font-semibold text-[clamp(16px,1.1vw,4rem)] line-clamp-1 ">
+                          {project.title}
+                        </span>
+                        {project.status === "Public" ? (
+                          <p className="text-[#35BF46] text-[clamp(11px,0.8vw,2.5rem)] px-[clamp(0.5rem,0.6vw,2rem)] border py-[clamp(0.125rem,0.2vw,1rem)] rounded-[10px] border-[#C2F49E] bg-[#F6FFDD] shrink-0">
+                            Public
+                          </p>
+                        ) : (
+                          <p className="text-zinc-500 text-[clamp(11px,0.8vw,2.5rem)] px-[clamp(0.5rem,0.6vw,2rem)] border py-[clamp(0.125rem,0.2vw,1rem)] rounded-[10px] border-zinc-300 bg-zinc-100 dark:bg-zinc-800 dark:border-zinc-700 shrink-0">
+                            Private
+                          </p>
+                        )}
+                      </div>
+                      <p className="font-medium text-[clamp(10px,0.75vw,2rem)] text-[#B9B9B9]">
+                        Created on {project.date}
+                      </p>
                     </div>
-                    <p className="font-medium text-[clamp(10px,0.75vw,2rem)] text-[#B9B9B9]">
-                      Created on {project.date}
-                    </p>
                   </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-          {showViewAll && (
-            <div className="w-full justify-center flex">
-              <Link
-                to="/projects"
-                className="text-center text-[clamp(14px,1vw,3.5rem)] font-medium text-[#468cfc] hover:text-[#92bcff] transition-colors pt-2 pb-1"
-              >
-                View All Projects →
-              </Link>
+                </Link>
+              ))}
             </div>
-          )}
-        </div>
-      </BentoCard>
+            {showViewAll && (
+              <div className="w-full justify-center flex">
+                <Link
+                  to="/projects"
+                  className="text-center text-[clamp(14px,1vw,3.5rem)] font-medium text-[#468cfc] hover:text-[#92bcff] transition-colors pt-2 pb-1"
+                >
+                  View All Projects →
+                </Link>
+              </div>
+            )}
+          </div>
+        </BentoCard>
+      )}
 
       {/* Contact Me */}
       <ContactMe
