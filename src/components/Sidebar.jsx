@@ -23,9 +23,17 @@ import {
 
 function ProjectsMenu({ active, onNavigate }) {
   const { selectedCategory, projectsLink } = useProjectFilter();
+  const { key } = useLocation();
+  const [manualToggle, setManualToggle] = useState(null);
+  const routeDefault = active ? "projects" : "";
 
   return (
-    <Accordion type="single" collapsible defaultValue={active ? "projects" : ""}>
+    <Accordion
+      type="single"
+      collapsible
+      value={manualToggle?.key === key ? manualToggle.value : routeDefault}
+      onValueChange={(value) => setManualToggle({ key, value })}
+    >
       <AccordionItem value="projects">
         <AccordionTrigger
           className={cn(
@@ -287,7 +295,6 @@ function Sidebar() {
                   <p className="text-sm">About</p>
                 </NavLink>
                 <ProjectsMenu
-                  key={location.pathname}
                   active={isProjectLocation}
                   onNavigate={() => {
                     setIsMenuOpen(false);
@@ -422,7 +429,7 @@ function Sidebar() {
               />
               <p>About</p>
             </NavLink>
-            <ProjectsMenu key={location.pathname} active={isProjectLocation} />
+            <ProjectsMenu active={isProjectLocation} />
             <NavLink
               to="/achievements"
               className={({ isActive }) => ` 
