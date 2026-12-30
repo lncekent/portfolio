@@ -1046,6 +1046,7 @@ export const blogsByDate = [...blogsData].sort(
 );
 
 export const projectCategories = [
+  { value: "", label: "All Projects" },
   { value: "software", label: "Software Development" },
   { value: "ai", label: "AI Engineering" },
   { value: "automation", label: "AI Automation" },

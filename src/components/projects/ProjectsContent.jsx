@@ -1,29 +1,17 @@
 import BentoCard from "../BentoCard";
-import { Link, useSearchParams } from "react-router-dom";
-import { projectCategories, projectsByDate } from "@/data";
+import { Link } from "react-router-dom";
+import { projectsByDate } from "@/data";
+import { useProjectFilter } from "@/lib/useProjectFilter";
 import ProjectSubContent from "./ProjectSubContent";
 import { useState, useEffect, useRef } from "react";
 import { Skeleton } from "../ui/skeleton";
-import { Pin, ArrowRight, Clock, ListFilter } from "lucide-react";
+import { Pin, ArrowRight, Clock } from "lucide-react";
 
 let isLoaded = false;
 
 function ProjectsContent() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const categorySelect = useRef(null);
-  const category = searchParams.get("category");
-  const selectedCategory =
-    projectCategories.find(({ value }) => value === category)?.value ?? "";
-
-  function selectCategory(value) {
-    const next = new URLSearchParams(searchParams);
-    if (value) {
-      next.set("category", value);
-    } else {
-      next.delete("category");
-    }
-    setSearchParams(next);
-  }
+  const { selectedCategory, projectsLink } = useProjectFilter();
+  const results = useRef(null);
 
   const matchingProjects = selectedCategory
     ? projectsByDate.filter((project) =>
@@ -40,6 +28,12 @@ function ProjectsContent() {
   const [isLoading, setIsLoading] = useState(!isLoaded);
 
   useEffect(() => {
+    // Desktop scrolls the results pane, while smaller screens scroll the page.
+    results.current.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }, [selectedCategory]);
+
+  useEffect(() => {
     if (!isLoaded) {
       const timer = setTimeout(() => {
         isLoaded = true;
@@ -51,53 +45,13 @@ function ProjectsContent() {
 
   return (
     <div
+      ref={results}
+      tabIndex={-1}
       className={`w-full h-full lg:pr-[clamp(12px,0.85vw,3rem)] px-3 lg:px-0 py-[clamp(12px,0.85vw,3rem)] overflow-y-auto no-scrollbar overflow-hidden flex flex-col gap-[clamp(0.75rem,0.85vw,3rem)] ${
         isLoading ? "min-h-[101vh]" : "min-h-[calc(100dvh-4.25rem)] md:min-h-dvh lg:min-h-0"
       }`}
     >
-      {isLoading ? (
-        <Skeleton className="h-11 w-72 max-w-full shrink-0 rounded-[10px]" />
-      ) : (
-        <label className="flex flex-wrap items-center gap-2 text-[clamp(14px,1vw,3rem)] font-medium">
-          <span className="flex items-center gap-2">
-            <ListFilter aria-hidden="true" className="size-[1.25em]" />
-            Category
-          </span>
-          <select
-            ref={categorySelect}
-            value={selectedCategory}
-            onChange={(event) => selectCategory(event.target.value)}
-            className="min-h-11 max-w-full cursor-pointer rounded-[10px] border border-border bg-card px-3 py-2 text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground dark:scheme-dark"
-          >
-            <option value="">All Projects</option>
-            {projectCategories.map(({ value, label }) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-
-      {!isLoading && matchingProjects.length === 0 && (
-        <BentoCard>
-          <div className="flex flex-col items-center gap-3 py-4 text-center text-[clamp(14px,1vw,3rem)]">
-            <p role="status">No published projects in this category yet.</p>
-            <button
-              type="button"
-              onClick={() => {
-                selectCategory("");
-                categorySelect.current.focus();
-              }}
-              className="cursor-pointer rounded-[10px] bg-primary px-4 py-2 font-medium text-primary-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-            >
-              View All Projects
-            </button>
-          </div>
-        </BentoCard>
-      )}
-
-      {featuredProjects.length > 0 && (
+      {(featuredProjects.length > 0 || matchingProjects.length === 0) && (
         <BentoCard
           title={"Featured"}
           icon={<Pin className="stroke-black" />}
@@ -131,6 +85,17 @@ function ProjectsContent() {
                   </div>
                 </div>
               ))}
+            </div>
+          ) : matchingProjects.length === 0 ? (
+            <div className="flex flex-col items-center gap-3 py-4 text-center text-[clamp(14px,1vw,3rem)]">
+              <p role="status">No published projects in this category yet.</p>
+              <Link
+                to={projectsLink()}
+                onClick={() => results.current.focus()}
+                className="rounded-[10px] bg-primary px-4 py-2 font-medium text-primary-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              >
+                View All Projects
+              </Link>
             </div>
           ) : (
             <div

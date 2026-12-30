@@ -1,8 +1,11 @@
 import { Switch } from "./ui/switch";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId, useRef } from "react";
+import { projectCategories } from "@/data";
+import { useProjectFilter } from "@/lib/useProjectFilter";
 import {
+  ChevronDown,
   Download,
   House,
   User,
@@ -12,6 +15,51 @@ import {
   X,
   Menu,
 } from "lucide-react";
+
+function ProjectsMenu({ active, onNavigate }) {
+  const [expanded, setExpanded] = useState(active);
+  const menuId = useId();
+  const { selectedCategory, projectsLink } = useProjectFilter();
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={menuId}
+        onClick={() => setExpanded(!expanded)}
+        className={cn(
+          "flex w-full cursor-pointer items-center justify-between gap-1 px-3 py-3 text-sm focus-visible:outline-2 focus-visible:outline-foreground md:p-[clamp(0.75rem,0.9vw,3rem)] md:text-[clamp(1rem,1.1vw,4rem)]",
+          active
+            ? "bg-secondary text-[#3FA6F4]"
+            : "text-foreground hover:bg-secondary hover:text-[#7abdf0]",
+        )}
+      >
+        <span className="flex items-center gap-2.5 md:gap-[clamp(0.5rem,0.7vw,2.5rem)]">
+          <FolderGit2 strokeWidth={1.5} className="size-4 md:size-[clamp(1.25rem,1.4vw,5rem)]" />
+          Projects
+        </span>
+        <ChevronDown
+          className={cn("size-[1.1em] shrink-0 transition-transform", expanded && "rotate-180")}
+        />
+      </button>
+      <ul id={menuId} hidden={!expanded} className="my-1 ml-[clamp(1.25rem,1.55vw,5rem)] border-l">
+        {projectCategories.map(({ value, label }) => (
+          <li key={value}>
+            <Link
+              to={projectsLink(value)}
+              aria-current={selectedCategory === value ? "page" : undefined}
+              onClick={onNavigate}
+              className="block border-l-2 border-transparent py-2 pl-3 pr-1 text-[clamp(13px,0.95vw,3.5rem)] leading-snug text-zinc-600 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-foreground aria-[current=page]:border-[#3FA6F4] aria-[current=page]:bg-secondary aria-[current=page]:font-semibold aria-[current=page]:text-blue-700 dark:text-zinc-300 dark:aria-[current=page]:text-blue-300"
+            >
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
 
 function Sidebar() {
   // State for Dark Mode
@@ -60,6 +108,7 @@ function Sidebar() {
   const isProjectLocation = location.pathname.includes("/projects");
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButton = useRef(null);
 
   useEffect(() => {
     if (isMenuOpen) {
@@ -139,8 +188,11 @@ function Sidebar() {
             </div>
           </Link>
           <button
+            ref={menuButton}
+            aria-label="Open navigation"
+            aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="cursor-pointer focus:outline-none"
+            className="cursor-pointer focus-visible:outline-2 focus-visible:outline-foreground"
           >
             <Menu className="stroke-black dark:stroke-white" />
           </button>
@@ -153,12 +205,14 @@ function Sidebar() {
       ></div>
 
       <div
+        inert={!isMenuOpen}
         className={`fixed top-0 left-0 h-full w-[75%] bg-card z-50 transition-transform duration-300 ease-in-out md:hidden overflow-y-auto no-scrollbar ${isMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="p-4 flex flex-col h-full justify-between">
           <div className="flex flex-col">
             <div className="w-full flex justify-end mb-4">
               <button
+                aria-label="Close navigation"
                 onClick={() => setIsMenuOpen(false)}
                 className="cursor-pointer"
               >
@@ -232,22 +286,14 @@ function Sidebar() {
                   <User strokeWidth={1.5} className="w-4 h-4 stroke-current" />
                   <p className="text-sm">About</p>
                 </NavLink>
-                <NavLink
-                  to="/projects"
-                  onClick={() => setIsMenuOpen(false)}
-                  className={() => ` 
-                        ${
-                          isProjectLocation
-                            ? "flex pl-3 items-center gap-2.5 py-3 cursor-pointer text-[#3FA6F4] hover:text-[#3FA6F4] ease-in stroke-[#3FA6F4] transition duration-75 bg-secondary"
-                            : "flex pl-3 items-center gap-2.5 py-3 cursor-pointer text-foreground hover:text-[#7abdf0] ease-in stroke-foreground transition duration-75 hover:stroke-[#7abdf0] bg-card hover:bg-secondary"
-                        }`}
-                >
-                  <FolderGit2
-                    strokeWidth={1.5}
-                    className="w-4 h-4 stroke-current"
-                  />
-                  <p className="text-sm">Projects</p>
-                </NavLink>
+                <ProjectsMenu
+                  key={location.pathname}
+                  active={isProjectLocation}
+                  onNavigate={() => {
+                    setIsMenuOpen(false);
+                    menuButton.current.focus();
+                  }}
+                />
                 <NavLink
                   to="/achievements"
                   onClick={() => setIsMenuOpen(false)}
@@ -376,21 +422,7 @@ function Sidebar() {
               />
               <p>About</p>
             </NavLink>
-            <NavLink
-              to="/projects"
-              className={({ isActive }) => ` 
-                        ${
-                          isProjectLocation
-                            ? "flex items-center gap-[clamp(0.5rem,0.7vw,2.5rem)] py-[clamp(0.75rem,0.9vw,3rem)] pl-[clamp(0.75rem,0.9vw,3rem)] cursor-pointer text-[clamp(1rem,1.1vw,4rem)] text-[#3FA6F4] hover:text-[#3FA6F4] ease-in stroke-[#3FA6F4] transition duration-75 bg-secondary"
-                            : "flex items-center gap-[clamp(0.5rem,0.7vw,2.5rem)] py-[clamp(0.75rem,0.9vw,3rem)] pl-[clamp(0.75rem,0.9vw,3rem)] cursor-pointer text-[clamp(1rem,1.1vw,4rem)] text-foreground hover:text-[#7abdf0] ease-in stroke-foreground transition duration-75 hover:stroke-[#7abdf0] bg-card hover:bg-secondary"
-                        }`}
-            >
-              <FolderGit2
-                strokeWidth={1.5}
-                className="w-[clamp(1.25rem,1.4vw,5rem)] h-auto stroke-current"
-              />
-              <p>Projects</p>
-            </NavLink>
+            <ProjectsMenu key={location.pathname} active={isProjectLocation} />
             <NavLink
               to="/achievements"
               className={({ isActive }) => ` 
